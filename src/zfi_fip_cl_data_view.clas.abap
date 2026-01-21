@@ -5,10 +5,9 @@ class ZFI_FIP_CL_DATA_VIEW definition
 
 public section.
 
-    METHODS show
-      IMPORTING
-        it_data TYPE ZFI_FIP_IF_TYPES=>TY_T_CSV. "Die Tabelle vom Main / Mapper / Poster
-
+  methods SHOW
+    importing
+      !IT_DATA type ZFI_FIP_IF_TYPES=>TY_T_DATA . "Die Tabelle vom Main / Mapper / Poster
 protected section.
 private section.
 ENDCLASS.

@@ -18,6 +18,13 @@
     </item>
     <item>
      <ID>S</ID>
+     <KEY>P_BUKRS</KEY>
+     <ENTRY>.</ENTRY>
+     <LENGTH>9</LENGTH>
+     <SPLIT>D</SPLIT>
+    </item>
+    <item>
+     <ID>S</ID>
      <KEY>P_CHECK</KEY>
      <ENTRY>Check</ENTRY>
      <LENGTH>13</LENGTH>
@@ -34,6 +41,13 @@
      <KEY>P_POST</KEY>
      <ENTRY>Post</ENTRY>
      <LENGTH>12</LENGTH>
+    </item>
+    <item>
+     <ID>S</ID>
+     <KEY>P_SAKNR</KEY>
+     <ENTRY>.</ENTRY>
+     <LENGTH>9</LENGTH>
+     <SPLIT>D</SPLIT>
     </item>
     <item>
      <ID>S</ID>

@@ -7,9 +7,13 @@ public section.
   methods RUN
     importing
       !I_FILE type RLGRAP-FILENAME
+      !I_BUKRS type BUKRS
+      !I_SAKNR type SAKNR
       !I_SHOW type ABAP_BOOL
       !I_CHECK type ABAP_BOOL
       !I_POST type ABAP_BOOL .
+protected section.
+private section.
 ENDCLASS.
 
 
@@ -21,23 +25,26 @@ CLASS ZFI_FIP_CL_MAIN IMPLEMENTATION.
 
     DATA(lo_reader) = NEW zfi_fip_cl_reader( ).
     DATA(lo_poster) = NEW zfi_fip_cl_fi_poster( ).
-    DATA(lo_view_error)   = NEW zfi_fip_cl_error_view( ).
-    DATA(lo_view_data)   = NEW zfi_fip_cl_data_view( ).
+    DATA(lo_log_view)   = NEW zfi_fip_cl_log_view( ).
+    DATA(lo_data_view)   = NEW zfi_fip_cl_data_view( ).
 
 
-    DATA(lt_csv) = lo_reader->read( i_file ).
+    DATA(lt_data) = lo_reader->read(
+        i_file = i_file
+        i_bukrs = i_bukrs
+        i_saknr = i_saknr ).
 
     IF i_show = abap_true.
-      lo_view_data->show( lt_csv ).
+      lo_data_view->show( lt_data ).
     ELSE.
 
       lo_poster->post(
-        it_csv = lt_csv
+        it_data = lt_data
         iv_test = i_check ).
 
-      lo_view_error->show( lo_poster->get_errors( ) ).
+
+      lo_log_view->show( lo_poster->get_log( ) ).
     ENDIF.
 
   ENDMETHOD.
 ENDCLASS.
-
